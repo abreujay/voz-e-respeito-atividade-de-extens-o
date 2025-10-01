@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FFFFFF;
+  --rosa: #FCDDFF;
+  --roxo: #4B3575;
+  --vermelho-escuro: #D1432E;
+}
