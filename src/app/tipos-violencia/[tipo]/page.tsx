@@ -9,9 +9,7 @@ import { notFound } from "next/navigation";
  * Acessada quando o usuário clica em um dos quadrantes na página inicial
  */
 interface TipoViolenciaPageProps {
-  params: {
-    tipo: string;
-  };
+  params: Promise<{ tipo: string }>;
 }
 
 const tiposViolencia = {
@@ -69,8 +67,10 @@ const tiposViolencia = {
   }
 };
 
-export default function TipoViolenciaPage({ params }: TipoViolenciaPageProps) {
-  const tipoInfo = tiposViolencia[params.tipo as keyof typeof tiposViolencia];
+export default async function TipoViolenciaPage({ params }: TipoViolenciaPageProps) {
+  const { tipo } = await params;
+
+  const tipoInfo = tiposViolencia[tipo as keyof typeof tiposViolencia];
   
   if (!tipoInfo) {
     notFound();
@@ -93,13 +93,13 @@ export default function TipoViolenciaPage({ params }: TipoViolenciaPageProps) {
 
         {/* Seção de Conteúdo */}
         <Section background="rosa">
-          <div className="w-full space-y-10">
+          <div className="w-full space-y-10 flex flex-col gap-4">
             {/* Bloco: Detalhes */}
             <Card variant="default">
               <h2 className="font-bold text-[var(--roxo-escuro)] mb-5">
                 Características e Exemplos
               </h2>
-              <ul className="list-disc list-inside space-y-2.5 text-[var(--roxo-escuro)]">
+              <ul className="list-none list-inside space-y-2.5 text-[var(--roxo-escuro)]">
                 {tipoInfo.detalhes.map((detalhe, index) => (
                   <li key={index}>{detalhe}</li>
                 ))}

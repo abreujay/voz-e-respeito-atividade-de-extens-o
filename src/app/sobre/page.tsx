@@ -23,7 +23,7 @@ export default function Sobre() {
 
         {/* Seção de Conteúdo */}
         <Section background="rosa">
-          <div className="w-full space-y-10">
+          <div className="w-full space-y-10 flex flex-col gap-4">
             {/* Bloco: Quem Somos */}
             <Card variant="default">
               <h2 className="font-bold text-[var(--roxo-escuro)] mb-5">
@@ -51,7 +51,7 @@ export default function Sobre() {
                 <p>
                   O projeto tem como objetivo principal:
                 </p>
-                <ul className="list-disc list-inside space-y-2.5">
+                <ul className="list-none list-inside space-y-2.5">
                   <li>Conscientizar sobre os diferentes tipos de violência doméstica</li>
                   <li>Fornecer informações sobre canais de denúncia e atendimento</li>
                   <li>Orientar sobre como buscar ajuda e proteção</li>

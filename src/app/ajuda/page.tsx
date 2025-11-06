@@ -14,7 +14,7 @@ export default function Ajuda() {
         {/* Seção Hero */}
         <Section background="lilas">
           <div className="text-center">
-            <h1 className="font-bold text-[var(--roxo-escuro)] mb-5">
+            <h1 className="font-bold text-[var(--roxo-escuro)] mb-3">
               PEÇA AJUDA
             </h1>
             <p className="text-base md:text-lg text-[var(--roxo-escuro)] opacity-80 max-w-2xl mx-auto">
@@ -25,10 +25,10 @@ export default function Ajuda() {
 
         {/* Seção de Conteúdo Principal */}
         <Section background="rosa">
-          <div className="w-full">
+          <div className="w-full flex flex-col gap-4">
             {/* Bloco de Texto Explicativo */}
             <Card variant="default" className="mb-10">
-              <div className="space-y-5 text-[var(--roxo-escuro)]">
+              <div className="space-y-5 text-[var(--roxo-escuro)] flex flex-col gap-2">
                 <h2 className="font-bold">
                   Como Proceder para Pedir Ajuda
                 </h2>
@@ -40,7 +40,7 @@ export default function Ajuda() {
                 <p>
                   <strong>Passos importantes:</strong>
                 </p>
-                <ul className="list-disc list-inside space-y-2.5">
+                <ul className="list-inside space-y-2.5 list-none">
                   <li>Reconheça que você está em uma situação de violência</li>
                   <li>Procure um local seguro quando possível</li>
                   <li>Entre em contato com os serviços de emergência</li>
@@ -48,19 +48,19 @@ export default function Ajuda() {
                   <li>Procure redes de apoio com pessoas de confiança</li>
                 </ul>
                 
-                <p className="mt-5">
+                <p className="mt-5 font-bold">
                   Lembre-se: pedir ajuda é um ato de coragem. Você merece viver sem violência e sem medo.
                 </p>
               </div>
             </Card>
 
             {/* Botões de Ação */}
-            <div className="flex flex-col md:flex-row gap-3 md:gap-4 justify-center items-center mx-auto">
+            <div className="flex flex-col mt-4 md:flex-row gap-3 md:gap-4 justify-center items-center mx-auto">
               <Button 
                 href="tel:180"
                 variant="primary"
                 size="large"
-                className="w-full md:w-auto"
+                className="w-full md:w-auto p-4"
               >
                 Ligar para Central de Emergência
               </Button>
@@ -69,7 +69,7 @@ export default function Ajuda() {
                 href="https://www.google.com/maps/search/delegacias+da+mulher"
                 variant="secondary"
                 size="large"
-                className="w-full md:w-auto"
+                className="w-full md:w-auto p-4"
               >
                 Localizar Delegacias da Mulher
               </Button>
