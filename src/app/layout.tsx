@@ -1,21 +1,26 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Montserrat, Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header/header";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Configuração das fontes conforme briefing
+// Montserrat para títulos (bold e forte)
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
+  weight: ["400", "600", "700", "800"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Inter para textos (simples e clean)
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
-  title: "Voz e Respeito",
-  description: "um site de apoio a vítimas de violência doméstica",
+  title: "STOP - Não à Violência Doméstica",
+  description: "Site institucional de apoio e conscientização sobre violência doméstica. Informações, recursos e orientações para buscar ajuda.",
 };
 
 export default function RootLayout({
@@ -26,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${montserrat.variable} ${inter.variable} antialiased`}
       > 
         <Header />
         {children}
